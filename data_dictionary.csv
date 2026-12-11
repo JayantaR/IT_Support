@@ -1,0 +1,39 @@
+﻿field,type,meaning,redacted_example,known_at_ticket_creation,missing_or_blank_count,missing_or_blank_rate,notes
+ticket_id,integer,Unique record identifier.,[redacted ticket id],"Yes, identifier only",0,0.0000%,Never use as a predictor.
+created_at,datetime,Ticket creation timestamp.,[timestamp],Yes,0,0.0000%,Calendar features may be derived after timezone/quality checks.
+issue_description,text,Customer-reported issue text.,[redacted ticket text],"Yes, after privacy handling",0,0.0000%,Primary text input; scan and mask before external processing.
+category,category,Issue category label.,Billing,Target,0,0.0000%,Do not use to predict category.
+issue_type_id,string,Specific issue-type identifier.,billing_invoice_copy,Check,0,0.0000%,May directly encode category or target; exclude until mentor confirms.
+product,category,Product or service named for the ticket.,Web Portal,Check,0,0.0000%,Confirm recorded at creation.
+channel,category,Ticket intake channel.,Email,Check,0,0.0000%,Confirm recorded at creation.
+region,category,Customer region label.,Asia,Check,0,0.0000%,Confirm collection time and proxy/fairness implications.
+language,category,Language label for the ticket.,English,Check,0,0.0000%,Validate label consistency and mixed-language text.
+customer_name,string (PII),Customer name.,[REDACTED],Yes/Check,0,0.0000%,Direct identifier; remove or mask in analysis outputs and never commit raw data.
+customer_email,string (PII),Customer email address.,[REDACTED],Yes/Check,0,0.0000%,Direct identifier; remove or mask in analysis outputs and never commit raw data.
+customer_age,integer (sensitive),Customer age in years.,[redacted],Check,0,0.0000%,Sensitive/proxy attribute; exclude unless mentor-approved fairness analysis.
+customer_gender,category (sensitive),Customer gender label.,[redacted],Check,0,0.0000%,Sensitive/proxy attribute; exclude unless mentor-approved fairness analysis.
+subscription_type,category,Subscription tier.,Basic,Check,0,0.0000%,Confirm available at creation; possible proxy.
+customer_tenure_months,integer,Customer tenure in months.,[redacted],Check,0,0.0000%,Confirm it is available at creation.
+previous_tickets,integer,Number of prior tickets.,[redacted],Check,0,0.0000%,Confirm count is computed strictly before current ticket.
+customer_segment,category,Customer segment label.,Individual,Check,0,0.0000%,Confirm available at creation and assess proxy/fairness risk.
+priority,category,Ticket priority label.,High,Target,0,0.0000%,Target for priority classification; guide permits as resolution-time input only after confirming creation-time availability.
+issue_complexity_score,integer,Issue complexity score.,[redacted],Check,0,0.0000%,Determine when/how it is assigned; exclude if human-assigned after intake.
+assigned_team,category,Support team routed to the ticket (department proxy).,Tier 1 Support,Target,0,0.0000%,Target for team routing; never use to predict itself.
+assigned_to,string,Agent assigned to the ticket.,[redacted],No (final assignment),0,0.0000%,Post-routing field; exclude from predictors.
+status,category,Ticket lifecycle status.,Closed,Check,0,0.0000%,Changes over time; use only a verified creation-time snapshot.
+escalated,category / boolean-like,Whether ticket was escalated.,No,No (outcome),152745,10.1830%,Exclude from predictors by default.
+escalation_reason,text,Reason for escalation.,[redacted text],No (outcome),1089215,72.6143%,May be empty; post-triage information.
+reopen_count,integer,Number of times ticket was reopened.,[redacted],No (outcome),0,0.0000%,Post-resolution outcome; exclude from predictors.
+first_response_time_hours,decimal hours,Elapsed time until first response.,[redacted],No (outcome),0,0.0000%,Post-creation measure; audit only.
+resolution_time_hours,decimal hours,Resolution duration as represented by the source.,[redacted],No (target/outcome),152745,10.1830%,Potential target; audit negative values and confirm definition before use.
+paused_hours,decimal hours,Time ticket was paused.,[redacted],No (outcome),0,0.0000%,Post-creation lifecycle information.
+resolution_wallclock_hours,decimal hours,Wall-clock resolution duration.,[redacted],No (target/outcome),152745,10.1830%,Potential target; validate timestamps/definition before use.
+first_resolved_at,datetime,Timestamp of first resolution.,[timestamp],No (outcome),152745,10.1830%,Post-creation; audit ordering.
+resolved_at,datetime,Resolution timestamp.,[timestamp],No (target construction),152745,10.1830%,"Use only to construct/audit resolution target, never as a predictor."
+closed_at,datetime,Ticket closure timestamp.,[timestamp],No (outcome),102744,6.8496%,Post-creation; audit ordering.
+resolved_by,string,Agent recorded as resolving the ticket.,[redacted],No (final resolution),152745,10.1830%,Post-resolution; exclude from predictors.
+resolution_notes,text,Resolution notes or recorded fix.,[redacted text],No (past-fix knowledge),96402,6.4268%,Potentially useful only for approved past-ticket retrieval; protect privacy and prevent self/duplicate retrieval.
+sla_target_hours,decimal hours,Target SLA duration in hours.,[redacted],Check,0,0.0000%,Confirm whether assigned at creation and whether derived from priority.
+sla_breached,category / boolean-like,Whether the ticket breached SLA.,No,No (outcome),0,0.0000%,Outcome field; exclude from predictors.
+sla_breach_margin,decimal hours,Difference between resolution duration and SLA target (definition to confirm).,[redacted],No (outcome),152745,10.1830%,Derived from outcomes; exclude from predictors.
+customer_satisfaction_score,decimal score,Customer satisfaction rating.,[redacted],No (post-resolution),153944,10.2629%,"Likely collected after resolution; validate timing, exclude from predictors."

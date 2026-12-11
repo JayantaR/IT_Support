@@ -1,0 +1,36 @@
+# Raw and derived ticket data
+data/raw/
+data/processed/
+data/external/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python/Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Generated models and indices
+models/*
+!models/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.faiss
+*.index
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
